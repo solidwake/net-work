@@ -1,0 +1,8 @@
+# Installed packages (none yet, but development tools will come later)
+node_modules/
+
+# macOS folder settings
+.DS_Store
+
+# Private settings such as passwords or keys must never be committed
+.env

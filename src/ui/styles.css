@@ -1,0 +1,60 @@
+:root {
+  color-scheme: light dark;
+  --text: light-dark(#1d2523, #e6ebe9);
+  --quiet: light-dark(#56625e, #a3afab);
+  --line: light-dark(#cfd7d4, #3a4542);
+  --page: light-dark(#ffffff, #161c1a);
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+#summary {
+  margin: 0.5rem 0 2rem;
+  color: var(--quiet);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.4rem 1rem 0.4rem 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+thead th {
+  color: var(--quiet);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.floor-start {
+  border-top: 1px solid var(--line);
+}
+
+th.number,
+td.number {
+  padding-right: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

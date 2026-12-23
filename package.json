@@ -1,0 +1,15 @@
+{
+  "name": "net-work",
+  "version": "0.0.1",
+  "private": true,
+  "description": "A simulator for practicing the job of a network administrator.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node tools/serve.js",
+    "test": "node --test"
+  }
+}
