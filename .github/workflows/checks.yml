@@ -1,0 +1,35 @@
+# The name shown in the Actions tab on GitHub.
+name: Checks
+
+# When to run: on every pull request, and after anything lands on main.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# What this workflow may do: read the code and nothing else.
+permissions:
+  contents: read
+
+jobs:
+  # One job, called "test". GitHub starts a fresh Linux computer for it.
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # "uses" runs an action someone has published. This one copies
+      # your repository onto the fresh computer.
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      # This one installs Node.js.
+      - name: Install Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          package-manager-cache: false
+
+      # "run" types a command, just as you would in your own terminal.
+      # If the command fails, the check turns red.
+      - name: Run the tests
+        run: npm test
