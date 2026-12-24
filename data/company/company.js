@@ -42,17 +42,17 @@ export const company = {
     {
       number: 1,
       departments: [
-        { name: 'Reception', users: 10 },
+        { name: 'Reception', users: 11 },
         { name: 'Facilities', users: 30 },
         { name: 'Security', users: 20 },
       ],
     },
   ],
-};
+}
 
 export function countUsers({ floors, remoteUsers }) {
   const onSite = floors
     .flatMap((floor) => floor.departments)
-    .reduce((total, department) => total + department.users, 0);
-  return onSite + remoteUsers;
+    .reduce((total, department) => total + department.users, 0)
+  return onSite + remoteUsers
 }
