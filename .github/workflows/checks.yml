@@ -33,3 +33,39 @@ jobs:
       # If the command fails, the check turns red.
       - name: Run the tests
         run: npm test
+
+  # A second job, called "deploy". It publishes the app to GitHub Pages.
+  deploy:
+    # Wait for "test", and stop if it fails.
+    needs: test
+    # Skip this job on pull requests. Publish only after a merge to main.
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # Extra permissions, for this job only.
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    # Shows the live address beside the job on GitHub.
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      # Copy only what the browser needs into a folder called _site.
+      - name: Gather the site files
+        run: |
+          mkdir _site
+          cp -R index.html src data _site
+
+      - name: Package the site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - name: Publish the site
+        id: deployment
+        uses: actions/deploy-pages@v5
