@@ -43,6 +43,9 @@ jobs:
       - name: Run the tests
         run: npm test
 
+      - name: Open the page in a browser
+        run: npm run test:browser
+
   # A second job, called "deploy". It publishes the app to GitHub Pages.
   deploy:
     # Wait for "test", and stop if it fails.
