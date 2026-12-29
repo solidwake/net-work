@@ -31,6 +31,15 @@ jobs:
 
       # "run" types a command, just as you would in your own terminal.
       # If the command fails, the check turns red.
+      - name: Install the development tools
+        run: npm ci
+
+      - name: Look for mistakes
+        run: npm run lint
+
+      - name: Check the formatting
+        run: npm run format:check
+
       - name: Run the tests
         run: npm test
 

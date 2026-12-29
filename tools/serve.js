@@ -6,7 +6,10 @@ import { readFile } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = fileURLToPath(new URL('..', import.meta.url)).replace(/[\\/]$/, '');
+const ROOT = fileURLToPath(new URL('..', import.meta.url)).replace(
+  /[\\/]$/,
+  '',
+);
 const PORT = 4173;
 
 const CONTENT_TYPES = {
@@ -19,7 +22,8 @@ const CONTENT_TYPES = {
 async function handle(request, response) {
   try {
     const { pathname } = new URL(request.url, 'http://localhost');
-    const wanted = pathname === '/' ? '/index.html' : decodeURIComponent(pathname);
+    const wanted =
+      pathname === '/' ? '/index.html' : decodeURIComponent(pathname);
     const file = resolve(ROOT, `.${wanted}`);
     const type = CONTENT_TYPES[extname(file)];
 
@@ -27,7 +31,10 @@ async function handle(request, response) {
     if (!file.startsWith(ROOT + sep) || !type) throw new Error('Not allowed');
 
     const body = await readFile(file);
-    response.writeHead(200, { 'Content-Type': type, 'Cache-Control': 'no-store' });
+    response.writeHead(200, {
+      'Content-Type': type,
+      'Cache-Control': 'no-store',
+    });
     response.end(body);
   } catch {
     response.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
