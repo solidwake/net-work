@@ -6,3 +6,5 @@ node_modules/
 
 # Private settings such as passwords or keys must never be committed
 .env
+# Details saved when a browser check fails
+test-results/
